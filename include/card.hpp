@@ -30,6 +30,6 @@ private:
 };
 
 extern CardBuffer fCard;
-extern bool cardRead;
+extern bool nitroCardRead;
 
 #endif //UNDERTALE_CARD_HPP

@@ -1,5 +1,5 @@
 // From libfilesystem, modified by Cervi
-// cardRead and ndsFileFD not static, access from Engine.cpp
+// nitroCardRead and ndsFileFD not static, access from Engine.cpp
 
 #ifndef BLOCKSDS_SDK
 #include <nds/memory.h>
@@ -73,7 +73,7 @@ static u32	fatOffset;	//offset to start of file alloc table
 static u16	chdirpathid;	//default dir path id...
 static int	ndsFileFD = -1;
 static unsigned int ndsFileLastpos;	//Used to determine need to fseek or not
-static bool cardRead = false;
+static bool nitroCardRead = false;
 
 devoptab_t nitroFSdevoptab={
 	"nitro",
@@ -133,12 +133,12 @@ bool nitroFSInit(char **base_path) {
 	}
 
 	// test for valid nitrofs on gba cart
-    // Cervi: disable gba card, use cardRead instead
+    // Cervi: disable gba card, use nitroCardRead instead
 
     // fallback to direct card reads for desmume
 	// TODO: validate nitrofs
 	if (!nitroInit) {
-		cardRead = true; nitroInit = true;
+		nitroCardRead = true; nitroInit = true;
 		nitropath = strdup("nitro:/");
 	}
 
@@ -206,7 +206,7 @@ static ssize_t nitroSubReadCard(unsigned int *npos, void *ptr, ssize_t len) {
 //---------------------------------------------------------------------------------
 static inline ssize_t nitroSubRead(unsigned int *npos, void *ptr, ssize_t len) {
 //---------------------------------------------------------------------------------
-	if(cardRead) {
+	if(nitroCardRead) {
 		unsigned int tmpPos = *npos;
 		len = nitroSubReadCard(&tmpPos, ptr, len);
 
