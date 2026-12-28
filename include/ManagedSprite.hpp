@@ -28,6 +28,15 @@ public:
     int _animationId = 0;
     s32 _parallax_x = 1 << 8;
     s32 _parallax_y = 1 << 8;
+
+    // Pushable (interactAction == 4)
+    u16 _pushMinX = 0, _pushMaxX = 0, _pushTargetX = 0;
+    u16 _pushFlagId = 0;
+    u16 _pushTargetCutscene = 0xFFFF;
+    u16 _pushInteractCutscene = 0xFFFF;
+    bool isPushable() const { return _interactAction == 4; }
+    // Collision box in world pixels
+    void getBox(s32& x, s32& y, s32& w, s32& h) const;
 private:
     void free_();
     std::shared_ptr<Engine::Texture> _texture = nullptr;

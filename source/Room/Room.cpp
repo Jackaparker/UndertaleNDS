@@ -72,7 +72,7 @@ void Room::loadRoom(FILE *f) {
     fread(&roomFile.header.version, 4, 1, f);
     if (roomFile.header.version != ROOMHeader::version_expected) {
         std::string buffer = "Error loading room #r" + std::to_string(_roomId) +
-                "#x: Invalid version (expected: 8, actual: "
+                "#x: Invalid version (expected: " + std::to_string(ROOMHeader::version_expected) + ", actual: "
                 + std::to_string(roomFile.header.version) + ")";
         Engine::throw_(buffer);
     }
@@ -210,6 +210,14 @@ void Room::loadRoom(FILE *f) {
         else if (roomSprites[i].interactAction == 3) {
             fread(&roomSprites[i].parallax_x, 4, 1, f);
             fread(&roomSprites[i].parallax_y, 4, 1, f);
+        }
+        else if (roomSprites[i].interactAction == 4) {
+            fread(&roomSprites[i].pushMinX, 2, 1, f);
+            fread(&roomSprites[i].pushMaxX, 2, 1, f);
+            fread(&roomSprites[i].pushTargetX, 2, 1, f);
+            fread(&roomSprites[i].pushFlagId, 2, 1, f);
+            fread(&roomSprites[i].pushTargetCutscene, 2, 1, f);
+            fread(&roomSprites[i].pushInteractCutscene, 2, 1, f);
         }
     }
 

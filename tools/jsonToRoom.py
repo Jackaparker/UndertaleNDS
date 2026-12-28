@@ -14,7 +14,7 @@ class RoomHeader:
     def __init__(self):
         self.header = b"ROOM"
         self.file_size_pos = 0
-        self.version = 9
+        self.version = 10
 
     def write(self, wtr: binary.BinaryWriter):
         wtr.write(self.header)
@@ -124,6 +124,12 @@ class RoomSprite:
         self.close_anim = ""
         self.parallax_x = 0
         self.parallax_y = 0
+        self.push_min_x = 0
+        self.push_max_x = 0
+        self.push_target_x = 0
+        self.push_flag_id = 0
+        self.push_target_cutscene = 0xFFFF
+        self.push_interact_cutscene = 0xFFFF
 
     def write(self, wtr: binary.BinaryWriter):
         wtr.write_uint8(self.texture_id)
@@ -139,6 +145,13 @@ class RoomSprite:
         elif self.action == 3:
             wtr.write_int32(to_fixed_point(self.parallax_x))
             wtr.write_int32(to_fixed_point(self.parallax_y))
+        elif self.action == 4:
+            wtr.write_uint16(self.push_min_x)
+            wtr.write_uint16(self.push_max_x)
+            wtr.write_uint16(self.push_target_x)
+            wtr.write_uint16(self.push_flag_id)
+            wtr.write_uint16(self.push_target_cutscene)
+            wtr.write_uint16(self.push_interact_cutscene)
 
     @classmethod
     def from_dict(cls, dct):
@@ -151,13 +164,24 @@ class RoomSprite:
             "none": 0,
             "cutscene": 1,
             "proximity": 2,
-            "parallax": 3
+            "parallax": 3,
+            "pushable": 4
         }[dct.get("action", "none")]
         if res.action == 1:
             res.cutscene_id = dct["cutscene_id"]
         elif res.action == 2:
             res.distance = dct["distance"]
             res.close_anim = dct["close_animation"]
+        elif res.action == 4:
+            # Solid sprite pushed horizontally between min_x and max_x.
+            # Reaching target_x sets flag_id to 1 and runs target_cutscene.
+            # Pressing A facing it runs interact_cutscene.
+            res.push_min_x = dct.get("min_x", res.x)
+            res.push_max_x = dct.get("max_x", res.x)
+            res.push_target_x = dct.get("target_x", res.push_max_x)
+            res.push_flag_id = dct.get("flag_id", 0)
+            res.push_target_cutscene = dct.get("target_cutscene", 0xFFFF)
+            res.push_interact_cutscene = dct.get("interact_cutscene", 0xFFFF)
         elif res.action == 3:
             res.parallax_x = dct.get("parallax_x", 1.0)
             res.parallax_y = dct.get("parallax_y", 1.0)
@@ -351,6 +375,12 @@ def convert(input_file, output_file):
     wtr.close()
 
 
+def compiled_version(path):
+    with open(path, "rb") as f:
+        f.seek(8)
+        return int.from_bytes(f.read(4), "little")
+
+
 def compile_rooms():
     for root, _, files in os.walk("rooms"):
         for file in files:
@@ -359,7 +389,8 @@ def compile_rooms():
             if os.path.isfile(path_dest):
                 src_time = os.path.getmtime(path)
                 dst_time = os.path.getmtime(path_dest)
-                if src_time > dst_time:
+                outdated = compiled_version(path_dest) != RoomHeader().version
+                if src_time > dst_time or outdated:
                     convert(path, path_dest)
             else:
                 pathlib.Path(os.path.split(path_dest)[0]).mkdir(exist_ok=True, parents=True)

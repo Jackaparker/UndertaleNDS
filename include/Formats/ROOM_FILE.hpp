@@ -11,8 +11,8 @@ struct ROOMHeader {
     char header[4] = {'R', 'O', 'O', 'M'};
     u32 fileSize = 0;
 
-    u32 version = 9;
-    static constexpr u32 version_expected = 9;
+    u32 version = 10;
+    static constexpr u32 version_expected = 10;
 };
 
 struct ROOMExit {
@@ -35,7 +35,7 @@ struct ROOMSprite {
     s8 textureId = 0;
     u16 x = 0, y = 0;
     std::string animation;
-    u8 interactAction = 0;  // 0 - none, 1 - cutscene, 2 - proximity, 3 - parallax
+    u8 interactAction = 0;  // 0 - none, 1 - cutscene, 2 - proximity, 3 - parallax, 4 - pushable
 
     u16 cutsceneId = 0;  // only when interactAction == 1
 
@@ -45,6 +45,16 @@ struct ROOMSprite {
 
     // only when interactAction == 3
     s32 parallax_x, parallax_y;
+
+    // only when interactAction == 4
+    // Solid sprite that the player can push horizontally between minX and
+    // maxX. When it reaches targetX, flagId is set to 1 (0 when it leaves) and
+    // targetCutscene runs. interactCutscene runs when the player presses A
+    // facing it. 0xFFFF means no cutscene.
+    u16 pushMinX = 0, pushMaxX = 0, pushTargetX = 0;
+    u16 pushFlagId = 0;
+    u16 pushTargetCutscene = 0xFFFF;
+    u16 pushInteractCutscene = 0xFFFF;
 };
 
 struct ROOMSprites {

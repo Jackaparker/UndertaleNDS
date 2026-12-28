@@ -89,6 +89,13 @@ directory, in a format that the game engine supports. The only data specific
 to this directory is the audio from the game as `.wav` files,
 located in the `z_audio` subdirectory.
 
+Rooms added after the v0.1 release get their dialogue straight from your
+`data.win`, so the repository never contains any of the game's text. Run this
+once (and again whenever new rooms are added):
+```sh
+python tools/extractDialogue.py path/to/data.win
+```
+
 Once you've made any desired changes to all these assets, you can build the
 game by running `python tools/all.py`, which will convert all the data files
 in the `tools` directory to the corresponding files in the `nitrofs` directory.

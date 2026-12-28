@@ -33,6 +33,25 @@ void ManagedSprite::load(ROOMSprite const& sprData,
         _parallax_x = sprData.parallax_x;
         _parallax_y = sprData.parallax_y;
     }
+    else if (_interactAction == 4) {
+        _pushMinX = sprData.pushMinX;
+        _pushMaxX = sprData.pushMaxX;
+        _pushTargetX = sprData.pushTargetX;
+        _pushFlagId = sprData.pushFlagId;
+        _pushTargetCutscene = sprData.pushTargetCutscene;
+        _pushInteractCutscene = sprData.pushInteractCutscene;
+    }
+}
+
+void ManagedSprite::getBox(s32& x, s32& y, s32& w, s32& h) const {
+    x = _spr._wx >> 8;
+    y = _spr._wy >> 8;
+    w = 0;
+    h = 0;
+    if (_spr._texture == nullptr)
+        return;
+    w = _spr._texture->getWidth();
+    h = _spr._texture->getHeight();
 }
 
 void ManagedSprite::spawn(s8 textureId, s32 x, s32 y,

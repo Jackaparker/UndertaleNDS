@@ -16,9 +16,10 @@ public:
 
     Player();
     void update();
-    bool check_collisions() const;
+    bool check_collisions(s32 prevX, s32 prevY) const;
     void check_interact() const;
     void check_exits();
+    void try_push(s32 prevX);
     void setPlayerControl(bool playerControl);
     void draw();
 

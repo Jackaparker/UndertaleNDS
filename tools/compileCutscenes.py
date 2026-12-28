@@ -7,12 +7,15 @@ import os
 
 
 def convert(input_path, output_path):
-    print(f"Converting {input_path} to {output_path}")
-    c = CutsceneTypes.Cutscene(binary.BinaryWriter(open(output_path, "wb")))
     spec = importlib.util.spec_from_file_location("cutscene_imp", input_path)
     cutscene_imp = importlib.util.module_from_spec(spec)
     sys.modules["cutscene_imp"] = cutscene_imp
     spec.loader.exec_module(cutscene_imp)
+    if not hasattr(cutscene_imp, "cutscene"):
+        return  # helper module shared by a room's cutscenes
+    print(f"Converting {input_path} to {output_path}")
+    pathlib.Path(os.path.split(output_path)[0]).mkdir(exist_ok=True, parents=True)
+    c = CutsceneTypes.Cutscene(binary.BinaryWriter(open(output_path, "wb")))
     cutscene_imp.cutscene(c)
     c.end_cutscene()
 
@@ -30,7 +33,6 @@ def compile_cutscenes():
                 if src_time > dst_time:
                     convert(path, path_dest)
             else:
-                pathlib.Path(os.path.split(path_dest)[0]).mkdir(exist_ok=True, parents=True)
                 convert(path, path_dest)
 
 

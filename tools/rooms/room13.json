@@ -1,0 +1,423 @@
+{
+  "parts": [
+    {
+      "conditions": [
+        {
+          "flag_id": 242,
+          "op": "==",
+          "cmp_value": 1
+        }
+      ],
+      "room_bg": "rooms/room13",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 2,
+      "spawn_y": 110,
+      "exits": [
+        {
+          "exit_type": "side",
+          "room_id": 12,
+          "spawn_x": 556,
+          "spawn_y": 193,
+          "side": "left"
+        }
+      ],
+      "textures": [
+        "room_sprites/spr_rock",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 279,
+          "y": 90,
+          "action": "pushable",
+          "min_x": 279,
+          "max_x": 279
+        },
+        {
+          "texture_id": 0,
+          "x": 279,
+          "y": 130,
+          "action": "pushable",
+          "min_x": 279,
+          "max_x": 279
+        },
+        {
+          "texture_id": 0,
+          "x": 279,
+          "y": 170,
+          "action": "pushable",
+          "min_x": 279,
+          "max_x": 279,
+          "interact_cutscene": 3
+        },
+        {
+          "texture_id": 1,
+          "x": 381,
+          "y": 116,
+          "animation": "down"
+        },
+        {
+          "texture_id": 1,
+          "x": 401,
+          "y": 116,
+          "animation": "down"
+        },
+        {
+          "texture_id": 1,
+          "x": 381,
+          "y": 136,
+          "animation": "down"
+        },
+        {
+          "texture_id": 1,
+          "x": 401,
+          "y": 136,
+          "animation": "down"
+        },
+        {
+          "texture_id": 1,
+          "x": 381,
+          "y": 156,
+          "animation": "down"
+        },
+        {
+          "texture_id": 1,
+          "x": 401,
+          "y": 156,
+          "animation": "down"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 59,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 379,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 399,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 379,
+          "y": 75,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 399,
+          "y": 75,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 479,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 479,
+          "y": 55,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 59,
+          "y": 75,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "x": 479,
+          "y": 155,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "x": 479,
+          "y": 95,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "x": 79,
+          "y": 215,
+          "w": 400,
+          "h": 20
+        },
+        {
+          "x": 79,
+          "y": 55,
+          "w": 400,
+          "h": 20
+        },
+        {
+          "x": 0,
+          "y": 155,
+          "w": 39,
+          "h": 20
+        },
+        {
+          "x": 39,
+          "y": 155,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 0,
+          "y": 95,
+          "w": 39,
+          "h": 20
+        },
+        {
+          "x": 39,
+          "y": 95,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 499,
+          "y": 155,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 499,
+          "y": 95,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 540,
+          "y": 110,
+          "w": 19,
+          "h": 50,
+          "comment": "end of content, remove when room 14 exists"
+        }
+      ]
+    },
+    {
+      "conditions": [],
+      "room_bg": "rooms/room13",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 2,
+      "spawn_y": 110,
+      "exits": [
+        {
+          "exit_type": "side",
+          "room_id": 12,
+          "spawn_x": 556,
+          "spawn_y": 193,
+          "side": "left"
+        }
+      ],
+      "textures": [
+        "room_sprites/spr_rock",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 199,
+          "y": 90,
+          "action": "pushable",
+          "min_x": 199,
+          "max_x": 279,
+          "target_x": 279,
+          "flag_id": 210,
+          "target_cutscene": 2
+        },
+        {
+          "texture_id": 0,
+          "x": 179,
+          "y": 130,
+          "action": "pushable",
+          "min_x": 179,
+          "max_x": 279,
+          "target_x": 279,
+          "flag_id": 211,
+          "target_cutscene": 2
+        },
+        {
+          "texture_id": 0,
+          "x": 219,
+          "y": 170,
+          "action": "pushable",
+          "min_x": 219,
+          "max_x": 219,
+          "interact_cutscene": 1
+        },
+        {
+          "texture_id": 1,
+          "x": 381,
+          "y": 116,
+          "animation": "up"
+        },
+        {
+          "texture_id": 1,
+          "x": 401,
+          "y": 116,
+          "animation": "up"
+        },
+        {
+          "texture_id": 1,
+          "x": 381,
+          "y": 136,
+          "animation": "up"
+        },
+        {
+          "texture_id": 1,
+          "x": 401,
+          "y": 136,
+          "animation": "up"
+        },
+        {
+          "texture_id": 1,
+          "x": 381,
+          "y": 156,
+          "animation": "up"
+        },
+        {
+          "texture_id": 1,
+          "x": 401,
+          "y": 156,
+          "animation": "up"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 379,
+          "y": 115,
+          "w": 40,
+          "h": 60,
+          "comment": "spikes (disabled when solved)"
+        },
+        {
+          "x": 59,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 379,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 399,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 379,
+          "y": 75,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 399,
+          "y": 75,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 479,
+          "y": 175,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 479,
+          "y": 55,
+          "w": 20,
+          "h": 40
+        },
+        {
+          "x": 59,
+          "y": 75,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "x": 479,
+          "y": 155,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "x": 479,
+          "y": 95,
+          "w": 20,
+          "h": 20
+        },
+        {
+          "x": 79,
+          "y": 215,
+          "w": 400,
+          "h": 20
+        },
+        {
+          "x": 79,
+          "y": 55,
+          "w": 400,
+          "h": 20
+        },
+        {
+          "x": 0,
+          "y": 155,
+          "w": 39,
+          "h": 20
+        },
+        {
+          "x": 39,
+          "y": 155,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 0,
+          "y": 95,
+          "w": 39,
+          "h": 20
+        },
+        {
+          "x": 39,
+          "y": 95,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 499,
+          "y": 155,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 499,
+          "y": 95,
+          "w": 40,
+          "h": 20
+        },
+        {
+          "x": 540,
+          "y": 110,
+          "w": 19,
+          "h": 50,
+          "comment": "end of content, remove when room 14 exists"
+        }
+      ]
+    }
+  ]
+}
