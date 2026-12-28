@@ -249,6 +249,18 @@ void Player::check_interact() const {
             }
         }
     }
+
+    for (auto & collider : globalRoom->_roomData.roomColliders.roomColliders) {
+        if (!collider.enabled || collider.colliderAction != 2)
+            continue;
+        if (collidesRect(x, y, w, h, collider.x, collider.y, collider.w, collider.h)) {
+            if (globalCutscene == nullptr)
+                globalCutscene = std::make_unique<Cutscene>(
+                        collider.cutsceneId,
+                        globalRoom->_roomId);
+            return;
+        }
+    }
 }
 
 bool Player::check_collisions(s32 prevX, s32 prevY) const {
@@ -272,7 +284,7 @@ bool Player::check_collisions(s32 prevX, s32 prevY) const {
         if (collidesRect(_playerSpr._wx >> 8, (_playerSpr._wy >> 8) + 20, 19, 9,
                          collider.x, collider.y,
                          collider.w, collider.h)) {
-            if (collider.colliderAction == 0)  // Wall
+            if (collider.colliderAction == 0 || collider.colliderAction == 2)  // Wall
                 return true;
             if (collider.colliderAction == 1 && globalCutscene == nullptr) {  // Cutscene
                 globalCutscene = std::make_unique<Cutscene>(

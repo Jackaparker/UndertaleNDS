@@ -9,7 +9,7 @@ ROCK_A_FLAG = FlagOffsets.ROOM_FLAGS + 0    # pushable rock, top row
 ROCK_B_FLAG = FlagOffsets.ROOM_FLAGS + 1    # pushable rock, middle row
 TALK_ROCK_FLAG = FlagOffsets.ROOM_FLAGS + 2  # the rock that talks, bottom row
 TALK_ROCK_STATE = FlagOffsets.ROOM_FLAGS + 3
-SOLVED_FLAG = 242  # persistent: room 13 puzzle solved
+SOLVED_FLAG = FlagOffsets.ROOM13_SOLVED
 
 TALK_ROCK = Target(TargetType.SPRITE, 2)
 SPIKE_SPRITES = range(3, 9)

@@ -20,6 +20,30 @@ DIALOGUE_KEYS = {
     (13, 1, 30): ["SCR_TEXT_1575", "SCR_TEXT_1576"],
     (13, 1, 40): ["SCR_TEXT_1579"],
     (13, 3, 40): ["SCR_TEXT_1579"],
+    # Wall signs
+    (11, 20, 10): ["obj_readable_room1_68"],
+    (12, 1, 10): ["SCR_TEXT_1552"],
+    # Room 14 (mouse hole)
+    (14, 1, 10): ["obj_cheesetable1_58", "obj_cheesetable1_59"],
+    (14, 100, 10): ["SCR_TEXT_131", "SCR_TEXT_132"],
+    # Room 16 (spider bake sale)
+    (16, 1, 10): ["obj_sign_room_66"],
+    (16, 2, 10): ["obj_smallweb_64", "obj_smallweb_65"],
+    # Room 17 (frogs)
+    (17, 1, 10): ["obj_readable_sign2_55", "obj_readable_sign2_56"],
+    (17, 2, 10): [
+        "obj_smallfrog_xadvice_59", "obj_smallfrog_xadvice_60", "obj_smallfrog_xadvice_61",
+        "obj_smallfrog_xadvice_62", "obj_smallfrog_xadvice_63"],
+    (17, 3, 10): [
+        "obj_smallfrog_117", "obj_smallfrog_118", "obj_smallfrog_119", "obj_smallfrog_120"],
+    (17, 4, 10): ["SCR_TEXT_4477", "SCR_TEXT_4478", "SCR_TEXT_4486",
+                  "SCR_TEXT_4487"],
+    (17, 5, 10): ["obj_readable_room1_69"],
+}
+
+# room -> text key of the name shown in the save menu
+ROOM_NAME_KEYS = {
+    14: "roomname_ruins12A",
 }
 
 
@@ -97,6 +121,8 @@ def to_port_format(raw_lines):
     """Converts GameMaker text codes to the port's dialogue format."""
     text = "".join(raw_lines)
     text = re.sub(r"\^\d", "", text)   # typing pauses
+    text = text.replace("\\*X", "B")    # button icon: B skips text on DS
+    text = re.sub(r"\\[A-Z]\d?", "", text)  # color and face codes
     text = text.replace("%", "")       # end-of-message codes
     text = re.sub(r"&\s*", "\n", text)  # line breaks (drop indent)
     pages = [p for p in text.split("/") if p != ""]
@@ -117,6 +143,13 @@ def main():
                   encoding="utf-8") as f:
             f.write(to_port_format([text[k] for k in keys]))
         print(f"Wrote r{room}/c{cutscene}/d{dialogue}.txt")
+    names = os.path.join(root, "..", "room_names")
+    os.makedirs(names, exist_ok=True)
+    for room, key in ROOM_NAME_KEYS.items():
+        with open(os.path.join(names, f"{room}.txt"), "w",
+                  encoding="utf-8") as f:
+            f.write(text[key] + "\n")
+        print(f"Wrote room_names/{room}.txt")
 
 
 if __name__ == "__main__":

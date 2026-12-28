@@ -1,0 +1,80 @@
+{
+  "parts": [
+    {
+      "conditions": [],
+      "music_path": "mus_ruins.wav",
+      "room_bg": "rooms/room14",
+      "spawn_x": 109,
+      "spawn_y": 113,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 13,
+          "spawn_x": 538,
+          "spawn_y": 110
+        },
+        {
+          "exit_type": "side",
+          "side": "right",
+          "room_id": 15,
+          "spawn_x": 2,
+          "spawn_y": 115
+        }
+      ],
+      "textures": [
+        "room_sprites/savepoint"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 109,
+          "y": 110,
+          "action": "cutscene",
+          "cutscene_id": 100
+        }
+      ],
+      "colliders": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 319,
+          "h": 70
+        },
+        {
+          "x": 0,
+          "y": 110,
+          "w": 79,
+          "h": 52
+        },
+        {
+          "x": 239,
+          "y": 110,
+          "w": 80,
+          "h": 52
+        },
+        {
+          "x": 79,
+          "y": 150,
+          "w": 160,
+          "h": 12
+        },
+        {
+          "x": 109,
+          "y": 110,
+          "w": 20,
+          "h": 19
+        },
+        {
+          "x": 180,
+          "y": 116,
+          "w": 28,
+          "h": 14,
+          "action": "interact",
+          "cutscene_id": 1,
+          "comment": "cheese table"
+        }
+      ]
+    }
+  ]
+}

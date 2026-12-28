@@ -28,7 +28,11 @@ def compile_cutscenes():
                 continue
             path_dest = os.path.splitext(os.path.join("../nitrofs/data", path))[0] + ".cscn"
             if os.path.isfile(path_dest):
-                src_time = os.path.getmtime(path)
+                # Cutscenes can import helpers from their own folder, so
+                # rebuild when any script there (or the format) changes
+                sources = [os.path.join(root, f) for f in files if f.endswith(".py")]
+                src_time = max(os.path.getmtime(f)
+                               for f in sources + ["CutsceneTypes.py"])
                 dst_time = os.path.getmtime(path_dest)
                 if src_time > dst_time:
                     convert(path, path_dest)

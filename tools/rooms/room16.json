@@ -1,0 +1,72 @@
+{
+  "parts": [
+    {
+      "conditions": [],
+      "music_path": "mus_ruins.wav",
+      "room_bg": "rooms/room16",
+      "spawn_x": 2,
+      "spawn_y": 90,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 15,
+          "spawn_x": 298,
+          "spawn_y": 115
+        }
+      ],
+      "textures": [],
+      "sprites": [],
+      "colliders": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 79,
+          "h": 95
+        },
+        {
+          "x": 79,
+          "y": 0,
+          "w": 174,
+          "h": 75
+        },
+        {
+          "x": 0,
+          "y": 135,
+          "w": 79,
+          "h": 32
+        },
+        {
+          "x": 79,
+          "y": 155,
+          "w": 174,
+          "h": 12
+        },
+        {
+          "x": 239,
+          "y": 75,
+          "w": 14,
+          "h": 80
+        },
+        {
+          "x": 149,
+          "y": 100,
+          "w": 20,
+          "h": 14,
+          "action": "interact",
+          "cutscene_id": 1,
+          "comment": "sign"
+        },
+        {
+          "x": 118,
+          "y": 50,
+          "w": 20,
+          "h": 27,
+          "action": "interact",
+          "cutscene_id": 2,
+          "comment": "small web"
+        }
+      ]
+    }
+  ]
+}

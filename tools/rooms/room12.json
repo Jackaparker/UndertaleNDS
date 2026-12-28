@@ -126,6 +126,15 @@
           "y": 230,
           "w": 19,
           "h": 20
+        },
+        {
+          "x": 460,
+          "y": 110,
+          "w": 20,
+          "h": 30,
+          "action": "interact",
+          "cutscene_id": 1,
+          "comment": "sign"
         }
       ]
     }

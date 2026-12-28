@@ -1,65 +1,584 @@
 {
   "parts": [
     {
-      "conditions": [],
       "room_bg": "rooms/room11",
       "music_path": "mus_ruins.wav",
-      "spawn_x": 3, "spawn_y": 91,
+      "spawn_x": 3,
+      "spawn_y": 91,
       "exits": [
         {
           "exit_type": "side",
           "room_id": 10,
-          "spawn_x": 351, "spawn_y": 104,
+          "spawn_x": 351,
+          "spawn_y": 104,
           "side": "left"
         },
         {
           "exit_type": "side",
           "room_id": 12,
-          "spawn_x": 4, "spawn_y": 63,
+          "spawn_x": 4,
+          "spawn_y": 63,
           "side": "right"
+        }
+      ],
+      "conditions": [
+        {
+          "flag_id": 6,
+          "op": "==",
+          "cmp_value": 1
+        },
+        {
+          "flag_id": 0,
+          "op": ">",
+          "cmp_value": 8
         }
       ],
       "textures": [
         "room_sprites/spr_rock",
-        "room_sprites/wall_panel_ruins"
+        "room_sprites/wall_panel_ruins",
+        "room_sprites/spike"
       ],
       "sprites": [
         {
           "texture_id": 0,
-          "x": 157, "y": 135
+          "x": 216,
+          "y": 130,
+          "action": "pushable",
+          "min_x": 216,
+          "max_x": 216
         },
         {
           "texture_id": 1,
-          "x": 136, "y": 34
+          "x": 136,
+          "y": 34,
+          "action": "cutscene",
+          "cutscene_id": 20
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 75,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 95,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 115,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 135,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 155,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 175,
+          "animation": "down"
         }
       ],
       "colliders": [
         {
-          "_comment": "Rock",
-          "x": 157, "y": 135, "w": 20, "h": 18
+          "x": 276,
+          "y": 74,
+          "w": 20,
+          "h": 120,
+          "enabled": false,
+          "comment": "spikes"
         },
-
         {
-          "_comment": "Spikes",
-          "x": 276, "y": 74, "w": 20, "h": 120
-        },
-
-        {
-          "_comment": "Call trigger",
-          "x": 33, "y": 94, "w": 6, "h": 40,
+          "x": 33,
+          "y": 94,
+          "w": 6,
+          "h": 40,
           "action": "cutscene",
-          "cutscene_id": 10
+          "cutscene_id": 10,
+          "enabled": false,
+          "comment": "call trigger"
         },
-
         {
           "_comment": "Walls start here",
-          "x": 0, "y": 0, "w": 36, "h": 94
+          "x": 0,
+          "y": 0,
+          "w": 36,
+          "h": 94
         },
-        {"x": 36, "y": 0, "w": 380, "h": 74},
-        {"x": 416, "y": 0, "w": 40, "h": 94},
-        {"x": 0, "y": 134, "w": 36, "h": 74},
-        {"x": 36, "y": 194, "w": 380, "h": 14},
-        {"x": 416, "y": 134, "w": 40, "h": 74}
+        {
+          "x": 36,
+          "y": 0,
+          "w": 380,
+          "h": 74
+        },
+        {
+          "x": 416,
+          "y": 0,
+          "w": 40,
+          "h": 94
+        },
+        {
+          "x": 0,
+          "y": 134,
+          "w": 36,
+          "h": 74
+        },
+        {
+          "x": 36,
+          "y": 194,
+          "w": 380,
+          "h": 14
+        },
+        {
+          "x": 416,
+          "y": 134,
+          "w": 40,
+          "h": 74
+        }
+      ]
+    },
+    {
+      "room_bg": "rooms/room11",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 3,
+      "spawn_y": 91,
+      "exits": [
+        {
+          "exit_type": "side",
+          "room_id": 10,
+          "spawn_x": 351,
+          "spawn_y": 104,
+          "side": "left"
+        },
+        {
+          "exit_type": "side",
+          "room_id": 12,
+          "spawn_x": 4,
+          "spawn_y": 63,
+          "side": "right"
+        }
+      ],
+      "conditions": [
+        {
+          "flag_id": 6,
+          "op": "==",
+          "cmp_value": 1
+        }
+      ],
+      "textures": [
+        "room_sprites/spr_rock",
+        "room_sprites/wall_panel_ruins",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 216,
+          "y": 130,
+          "action": "pushable",
+          "min_x": 216,
+          "max_x": 216
+        },
+        {
+          "texture_id": 1,
+          "x": 136,
+          "y": 34,
+          "action": "cutscene",
+          "cutscene_id": 20
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 75,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 95,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 115,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 135,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 155,
+          "animation": "down"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 175,
+          "animation": "down"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 276,
+          "y": 74,
+          "w": 20,
+          "h": 120,
+          "enabled": false,
+          "comment": "spikes"
+        },
+        {
+          "x": 33,
+          "y": 94,
+          "w": 6,
+          "h": 40,
+          "action": "cutscene",
+          "cutscene_id": 10,
+          "enabled": true,
+          "comment": "call trigger"
+        },
+        {
+          "_comment": "Walls start here",
+          "x": 0,
+          "y": 0,
+          "w": 36,
+          "h": 94
+        },
+        {
+          "x": 36,
+          "y": 0,
+          "w": 380,
+          "h": 74
+        },
+        {
+          "x": 416,
+          "y": 0,
+          "w": 40,
+          "h": 94
+        },
+        {
+          "x": 0,
+          "y": 134,
+          "w": 36,
+          "h": 74
+        },
+        {
+          "x": 36,
+          "y": 194,
+          "w": 380,
+          "h": 14
+        },
+        {
+          "x": 416,
+          "y": 134,
+          "w": 40,
+          "h": 74
+        }
+      ]
+    },
+    {
+      "room_bg": "rooms/room11",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 3,
+      "spawn_y": 91,
+      "exits": [
+        {
+          "exit_type": "side",
+          "room_id": 10,
+          "spawn_x": 351,
+          "spawn_y": 104,
+          "side": "left"
+        },
+        {
+          "exit_type": "side",
+          "room_id": 12,
+          "spawn_x": 4,
+          "spawn_y": 63,
+          "side": "right"
+        }
+      ],
+      "conditions": [
+        {
+          "flag_id": 0,
+          "op": ">",
+          "cmp_value": 8
+        }
+      ],
+      "textures": [
+        "room_sprites/spr_rock",
+        "room_sprites/wall_panel_ruins",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 156,
+          "y": 130,
+          "action": "pushable",
+          "min_x": 156,
+          "max_x": 216,
+          "target_x": 216,
+          "flag_id": 210,
+          "target_cutscene": 1
+        },
+        {
+          "texture_id": 1,
+          "x": 136,
+          "y": 34,
+          "action": "cutscene",
+          "cutscene_id": 20
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 75,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 95,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 115,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 135,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 155,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 175,
+          "animation": "up"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 276,
+          "y": 74,
+          "w": 20,
+          "h": 120,
+          "enabled": true,
+          "comment": "spikes"
+        },
+        {
+          "x": 33,
+          "y": 94,
+          "w": 6,
+          "h": 40,
+          "action": "cutscene",
+          "cutscene_id": 10,
+          "enabled": false,
+          "comment": "call trigger"
+        },
+        {
+          "_comment": "Walls start here",
+          "x": 0,
+          "y": 0,
+          "w": 36,
+          "h": 94
+        },
+        {
+          "x": 36,
+          "y": 0,
+          "w": 380,
+          "h": 74
+        },
+        {
+          "x": 416,
+          "y": 0,
+          "w": 40,
+          "h": 94
+        },
+        {
+          "x": 0,
+          "y": 134,
+          "w": 36,
+          "h": 74
+        },
+        {
+          "x": 36,
+          "y": 194,
+          "w": 380,
+          "h": 14
+        },
+        {
+          "x": 416,
+          "y": 134,
+          "w": 40,
+          "h": 74
+        }
+      ]
+    },
+    {
+      "room_bg": "rooms/room11",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 3,
+      "spawn_y": 91,
+      "exits": [
+        {
+          "exit_type": "side",
+          "room_id": 10,
+          "spawn_x": 351,
+          "spawn_y": 104,
+          "side": "left"
+        },
+        {
+          "exit_type": "side",
+          "room_id": 12,
+          "spawn_x": 4,
+          "spawn_y": 63,
+          "side": "right"
+        }
+      ],
+      "conditions": [],
+      "textures": [
+        "room_sprites/spr_rock",
+        "room_sprites/wall_panel_ruins",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 156,
+          "y": 130,
+          "action": "pushable",
+          "min_x": 156,
+          "max_x": 216,
+          "target_x": 216,
+          "flag_id": 210,
+          "target_cutscene": 1
+        },
+        {
+          "texture_id": 1,
+          "x": 136,
+          "y": 34,
+          "action": "cutscene",
+          "cutscene_id": 20
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 75,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 95,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 115,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 135,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 155,
+          "animation": "up"
+        },
+        {
+          "texture_id": 2,
+          "x": 277,
+          "y": 175,
+          "animation": "up"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 276,
+          "y": 74,
+          "w": 20,
+          "h": 120,
+          "enabled": true,
+          "comment": "spikes"
+        },
+        {
+          "x": 33,
+          "y": 94,
+          "w": 6,
+          "h": 40,
+          "action": "cutscene",
+          "cutscene_id": 10,
+          "enabled": true,
+          "comment": "call trigger"
+        },
+        {
+          "_comment": "Walls start here",
+          "x": 0,
+          "y": 0,
+          "w": 36,
+          "h": 94
+        },
+        {
+          "x": 36,
+          "y": 0,
+          "w": 380,
+          "h": 74
+        },
+        {
+          "x": 416,
+          "y": 0,
+          "w": 40,
+          "h": 94
+        },
+        {
+          "x": 0,
+          "y": 134,
+          "w": 36,
+          "h": 74
+        },
+        {
+          "x": 36,
+          "y": 194,
+          "w": 380,
+          "h": 14
+        },
+        {
+          "x": 416,
+          "y": 134,
+          "w": 40,
+          "h": 74
+        }
       ]
     }
   ]

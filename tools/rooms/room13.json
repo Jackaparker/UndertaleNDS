@@ -3,7 +3,7 @@
     {
       "conditions": [
         {
-          "flag_id": 242,
+          "flag_id": 7,
           "op": "==",
           "cmp_value": 1
         }
@@ -19,6 +19,13 @@
           "spawn_x": 556,
           "spawn_y": 193,
           "side": "left"
+        },
+        {
+          "exit_type": "side",
+          "side": "right",
+          "room_id": 14,
+          "spawn_x": 2,
+          "spawn_y": 65
         }
       ],
       "textures": [
@@ -196,13 +203,6 @@
           "y": 95,
           "w": 40,
           "h": 20
-        },
-        {
-          "x": 540,
-          "y": 110,
-          "w": 19,
-          "h": 50,
-          "comment": "end of content, remove when room 14 exists"
         }
       ]
     },
@@ -219,6 +219,13 @@
           "spawn_x": 556,
           "spawn_y": 193,
           "side": "left"
+        },
+        {
+          "exit_type": "side",
+          "side": "right",
+          "room_id": 14,
+          "spawn_x": 2,
+          "spawn_y": 65
         }
       ],
       "textures": [
@@ -409,13 +416,6 @@
           "y": 95,
           "w": 40,
           "h": 20
-        },
-        {
-          "x": 540,
-          "y": 110,
-          "w": 19,
-          "h": 50,
-          "comment": "end of content, remove when room 14 exists"
         }
       ]
     }

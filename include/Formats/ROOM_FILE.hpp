@@ -63,9 +63,9 @@ struct ROOMSprites {
 
 struct ROOMCollider {
     u16 x = 0, y = 0, w = 0, h = 0;
-    u8 colliderAction = 0;  // 0 - wall, 1 - cutscene
+    u8 colliderAction = 0;  // 0 - wall, 1 - cutscene, 2 - interact (wall + cutscene on A)
     bool enabled = true;
-    u16 cutsceneId = 0;    // only when colliderAction == 1
+    u16 cutsceneId = 0;    // only when colliderAction == 1 or 2
 };
 
 struct ROOMColliders {

@@ -230,7 +230,7 @@ class RoomCollider:
         wtr.write_uint16(self.h)
         wtr.write_uint8(self.collider_action)
         wtr.write_bool(self.enabled)
-        if self.collider_action == 1:
+        if self.collider_action in (1, 2):
             wtr.write_uint16(self.cutscene_id)
 
     @classmethod
@@ -242,10 +242,11 @@ class RoomCollider:
         res.h = dct["h"]
         res.collider_action = {
             "wall": 0,
-            "cutscene": 1
+            "cutscene": 1,
+            "interact": 2
         }[dct.get("action", "wall")]
         res.enabled = dct.get("enabled", True)
-        if res.collider_action == 1:
+        if res.collider_action in (1, 2):
             res.cutscene_id = dct["cutscene_id"]
         return res
 

@@ -1,0 +1,112 @@
+{
+  "parts": [
+    {
+      "conditions": [],
+      "music_path": "mus_ruins.wav",
+      "room_bg": "rooms/room17",
+      "spawn_x": 65,
+      "spawn_y": 200,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "down",
+          "room_id": 15,
+          "spawn_x": 209,
+          "spawn_y": 66
+        }
+      ],
+      "textures": [],
+      "sprites": [],
+      "colliders": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 516,
+          "h": 92
+        },
+        {
+          "x": 516,
+          "y": 0,
+          "w": 29,
+          "h": 132
+        },
+        {
+          "x": 0,
+          "y": 92,
+          "w": 14,
+          "h": 181
+        },
+        {
+          "x": 14,
+          "y": 213,
+          "w": 41,
+          "h": 60
+        },
+        {
+          "x": 95,
+          "y": 213,
+          "w": 450,
+          "h": 60
+        },
+        {
+          "x": 516,
+          "y": 173,
+          "w": 29,
+          "h": 40
+        },
+        {
+          "x": 526,
+          "y": 132,
+          "w": 19,
+          "h": 41,
+          "comment": "end of content, remove when room 18 exists"
+        },
+        {
+          "x": 75,
+          "y": 118,
+          "w": 20,
+          "h": 14,
+          "action": "interact",
+          "cutscene_id": 1,
+          "comment": "sign"
+        },
+        {
+          "x": 136,
+          "y": 116,
+          "w": 19,
+          "h": 16,
+          "action": "interact",
+          "cutscene_id": 2,
+          "comment": "frog 1"
+        },
+        {
+          "x": 256,
+          "y": 116,
+          "w": 19,
+          "h": 16,
+          "action": "interact",
+          "cutscene_id": 3,
+          "comment": "frog 2"
+        },
+        {
+          "x": 376,
+          "y": 116,
+          "w": 19,
+          "h": 16,
+          "action": "interact",
+          "cutscene_id": 4,
+          "comment": "frog 3"
+        },
+        {
+          "x": 196,
+          "y": 68,
+          "w": 20,
+          "h": 25,
+          "action": "interact",
+          "cutscene_id": 5,
+          "comment": "crack in the wall"
+        }
+      ]
+    }
+  ]
+}

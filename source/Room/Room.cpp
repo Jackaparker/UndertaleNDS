@@ -233,7 +233,7 @@ void Room::loadRoom(FILE *f) {
         fread(&roomColliders[i].h, 2, 1, f);
         fread(&roomColliders[i].colliderAction, 1, 1, f);
         fread(&roomColliders[i].enabled, 1, 1, f);
-        if (roomColliders[i].colliderAction == 1) {
+        if (roomColliders[i].colliderAction == 1 || roomColliders[i].colliderAction == 2) {
             fread(&roomColliders[i].cutsceneId, 2, 1, f);
         }
     }

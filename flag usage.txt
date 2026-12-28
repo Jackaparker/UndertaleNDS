@@ -27,6 +27,13 @@
     0 - haven't
     1 - have
 
+6 - room 11 puzzle (one rock)
+    0 - unsolved
+    1 - solved
+7 - room 13 puzzle (three rocks)
+    0 - unsolved
+    1 - solved
+
 210-219 - specific room flags (cleared upon entering room)
 220-229 - specific battle flags (cleared upon entering battle)
 230 - battle action
