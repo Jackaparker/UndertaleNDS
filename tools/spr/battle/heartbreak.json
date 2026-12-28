@@ -1,0 +1,18 @@
+{
+  "size": [
+    20,
+    16
+  ],
+  "frameCount": 1,
+  "animations": [
+    {
+      "name": "gfx",
+      "frames": [
+        {
+          "frame": 0,
+          "duration": 0
+        }
+      ]
+    }
+  ]
+}

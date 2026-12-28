@@ -19,6 +19,7 @@ BattleAction::BattleAction(std::vector<Enemy>* enemies,
 {
     _fnt.loadPath("fnt_maintext.font");
     _selectSnd.load("snd_select.wav");
+    _hitSnd.load("snd_damage.wav");
 
     _fightBoard.loadPath("fight_board");
     _damageNumbers.loadPath("battle/damage_numbers");
@@ -87,9 +88,10 @@ void BattleAction::enter(BattleActionState state) {
             state != CHOOSING_ACTION &&
             state != FIGHTING
             );
-    _flavorTextDialogue->setShown(
-            state != FIGHTING
-            );
+    if (_flavorTextDialogue)
+        _flavorTextDialogue->setShown(
+                state != FIGHTING
+                );
     Engine::textMain.clear();
     if (state != PRINTING_FLAVOR_TEXT and state != FIGHTING) {
         if (_flavorTextDialogue)
@@ -125,7 +127,11 @@ void BattleAction::enter(BattleActionState state) {
         case CHOOSING_ITEM:
             _smallHeartSpr.setShown(false);
             break;
+        case SHOWING_DAMAGE:
+            break;
     }
+    if (state == PRINTING_FLAVOR_TEXT || state == CHOOSING_ACTION)
+        globalBattle->drawStats(false);
 }
 
 void BattleAction::drawAct(bool draw) {
@@ -239,6 +245,8 @@ bool BattleAction::update() {
             return updateChoosingItem();
         case FIGHTING:
             return updateFighting();
+        case SHOWING_DAMAGE:
+            return updateShowingDamage();
         case PRINTING_FLAVOR_TEXT:
             return updatePrintingFlavor();
     }
@@ -357,15 +365,13 @@ bool BattleAction::updateChoosingItem() {
 }
 
 bool BattleAction::updateFighting() {
-    // TODO: Show damage
-
     if (keysDown() & (KEY_A | KEY_TOUCH)) {
         s32 distanceFromCenter = _attackSpr._wx - (128 << 8);
         if (distanceFromCenter < 0)
             distanceFromCenter = -distanceFromCenter;
         s16 damage;
         u8 weaponAtk = 0; // TODO: get attack from current weapon
-        u8 atk = 10 + weaponAtk;
+        u8 atk = 8 + 2 * globalSave.lv + weaponAtk;
         Enemy* enemy = &(*_enemies)[_cTarget];
         double randValue = ((double)rand() / (double)RAND_MAX) * 2.0;
         if (distanceFromCenter < 24 << 8) {
@@ -378,19 +384,46 @@ bool BattleAction::updateFighting() {
         }
         if (damage < 0)
             damage = 0;
-        char buffer[200];
-        sprintf(buffer, "Damage %d\n", damage);
-        nocashMessage(buffer);
-        enemy->_hp -= damage;
-        if (enemy->_hp < 0)
-            enemy->_hp = 0;
-        return true;
+        enemy->_hp = enemy->_hp > damage ? enemy->_hp - damage : 0;
+        showDamage(damage);
+        return false;
     }
     if (_attackSpr._wx > 256 << 8) {
-        return true;
+        showDamage(0);
+        return false;
     }
     _attackSpr._wx += kAttackSpeed;
     return false;
+}
+
+void BattleAction::showDamage(int damage) {
+    _cState = SHOWING_DAMAGE;
+    _damageTimer = 50;
+    _damaged = damage > 0;
+    _attackSpr.setShown(false);
+    Engine::textMain.clear();
+    Engine::textMain.setColor(_damaged ? 9 : 15);
+    std::string text = _damaged ? std::to_string(damage) : "MISS";
+    int width = 0;
+    for (char c : text)
+        width += _fnt.getGlyphWidth(c);
+    int x = (256 - width) / 2;
+    for (char c : text)
+        Engine::textMain.drawGlyph(_fnt, c, x, 30);
+    Engine::textMain.setColor(15);
+    if (_damaged)
+        _hitSnd.play();
+}
+
+bool BattleAction::updateShowingDamage() {
+    _damageTimer--;
+    // Shake the enemy, ending where it started
+    if (_damaged && _damageTimer >= 10 && _damageTimer % 5 == 0) {
+        s32 offset = (_damageTimer / 5) % 2 ? 4 << 8 : -(4 << 8);
+        for (auto & sprite : globalBattle->_sprites)
+            sprite->_spr._wx += offset;
+    }
+    return _damageTimer <= 0;
 }
 
 int BattleAction::getActionNum() const {

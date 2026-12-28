@@ -136,7 +136,20 @@
           "cutscene_id": 1,
           "comment": "sign"
         }
-      ]
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          520,
+          280
+        ],
+        "next": [
+          500,
+          460
+        ]
+      }
     }
   ]
 }

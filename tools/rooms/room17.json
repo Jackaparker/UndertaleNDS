@@ -106,7 +106,20 @@
           "cutscene_id": 5,
           "comment": "crack in the wall"
         }
-      ]
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          240,
+          280
+        ],
+        "next": [
+          260,
+          320
+        ]
+      }
     }
   ]
 }

@@ -5,6 +5,7 @@
 #include "Battle/BattleAttacks/MovementTutorial.hpp"
 #include "Battle/BattleAttacks/FloweyAttack.hpp"
 #include "Battle/BattleAttacks/FloweyAttack2.hpp"
+#include "Battle/BattleAttacks/FroggitAttacks.hpp"
 
 std::unique_ptr<BattleAttack> getBattleAttack(u16 attackId) {
     switch (attackId) {
@@ -14,6 +15,10 @@ std::unique_ptr<BattleAttack> getBattleAttack(u16 attackId) {
             return std::make_unique<BtlAttacks::FloweyAttack>();
         case 3:
             return std::make_unique<BtlAttacks::FloweyAttack2>();
+        case 4:
+            return std::make_unique<BtlAttacks::FroggitFlies>();
+        case 5:
+            return std::make_unique<BtlAttacks::FroggitLeap>();
         default:
             return nullptr;
     }

@@ -49,7 +49,20 @@ public:
     std::vector<std::unique_ptr<BattleAttack>> _cBattleAttacks;
     std::unique_ptr<BattleAction> _cBattleAction = nullptr;
     bool _hitFlag = false;
+
+    // Damages the player. False if they were invulnerable
+    bool hurtPlayer(int monsterAtk);
+    // Draws LV and HP under the bullet board (which has the "HP" label) or
+    // over the menu buttons
+    void drawStats(bool onBoard);
+    void refreshBoardHp();
+    bool _dead = false;
 private:
+    constexpr static int kInvulnerableFrames = 60;
+    constexpr static int kStatsY = 147, kStatsHpX = 136;
+    int _invulnerable = 0;
+    Audio2::WAV _hurtSnd;
+    Engine::Font _statsFnt;
     void free_();
 };
 

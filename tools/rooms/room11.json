@@ -147,7 +147,20 @@
           "w": 40,
           "h": 74
         }
-      ]
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          160,
+          80
+        ],
+        "next": [
+          380,
+          160
+        ]
+      }
     },
     {
       "room_bg": "rooms/room11",
@@ -291,7 +304,20 @@
           "w": 40,
           "h": 74
         }
-      ]
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          160,
+          80
+        ],
+        "next": [
+          380,
+          160
+        ]
+      }
     },
     {
       "room_bg": "rooms/room11",
@@ -438,7 +464,20 @@
           "w": 40,
           "h": 74
         }
-      ]
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          160,
+          80
+        ],
+        "next": [
+          380,
+          160
+        ]
+      }
     },
     {
       "room_bg": "rooms/room11",
@@ -579,7 +618,20 @@
           "w": 40,
           "h": 74
         }
-      ]
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          160,
+          80
+        ],
+        "next": [
+          380,
+          160
+        ]
+      }
     }
   ]
 }

@@ -23,6 +23,9 @@ public:
     void update();
     void draw() const;
 
+    // Call once per frame in which the player walks
+    void stepEncounter();
+
     void push();
     void pop();
 
@@ -44,10 +47,13 @@ public:
     Navigation _nav;
 
 private:
+    void resetEncounter(u16 min, u16 range);
+    int _encounterSteps = 0;
     void free_();
 };
 
 constexpr int kRoomChangeFadeFrames = 20;
+constexpr int kEncounterRoomId = 2000;  // folder of the encounter cutscenes
 void loadNewRoom(int roomId, s32 spawnX, s32 spawnY);
 
 extern std::unique_ptr<Room> globalRoom;

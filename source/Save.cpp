@@ -103,3 +103,25 @@ void SaveData::writePermanentFlags() {
             );
     fCard.close();
 }
+
+bool SaveData::addExp(u16 amount) {
+    // Total EXP needed for LV 2, 3, ...
+    constexpr static u32 kExpForLv[] = {
+        10, 30, 70, 120, 200, 300, 500, 800, 1200, 1700, 2500, 3500, 5000,
+        7000, 10000, 15000, 25000, 50000
+    };
+    u32 total = (u32)exp + amount;
+    if (total > 0xffff)
+        total = 0xffff;
+    exp = total;
+    u16 newLv = 1;
+    for (u32 needed : kExpForLv) {
+        if (exp >= needed)
+            newLv++;
+    }
+    if (newLv <= lv)
+        return false;
+    lv = newLv;
+    maxHp = 16 + 4 * lv;
+    return true;
+}

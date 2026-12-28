@@ -17,7 +17,8 @@ enum BattleActionState {
     CHOOSING_ACT,
     CHOOSING_ITEM,
     CHOOSING_MERCY,
-    FIGHTING
+    FIGHTING,
+    SHOWING_DAMAGE
 };
 
 enum BattleActions {
@@ -56,6 +57,8 @@ private:
     bool updateChoosingItem();
     bool updatePrintingFlavor();
     bool updateFighting();
+    bool updateShowingDamage();
+    void showDamage(int damage);  // 0 is a miss
 
     Engine::Font _fnt;
 
@@ -72,7 +75,9 @@ private:
     Engine::Texture _attackTex, _damageNumbers, _missText;
     Engine::Sprite _attackSpr;
 
-    Audio2::WAV _selectSnd;
+    Audio2::WAV _selectSnd, _hitSnd;
+    int _damageTimer = 0;
+    bool _damaged = false;
 
     int _gfxAnimId, _activeAnimId;
     BattleActionState _cState = CHOOSING_ACTION;

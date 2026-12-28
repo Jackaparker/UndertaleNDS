@@ -34,6 +34,8 @@
     0 - unsolved
     1 - solved
 
+8 - monsters killed in the Ruins (encounters stop at 20)
+
 210-219 - specific room flags (cleared upon entering room)
 220-229 - specific battle flags (cleared upon entering battle)
 230 - battle action

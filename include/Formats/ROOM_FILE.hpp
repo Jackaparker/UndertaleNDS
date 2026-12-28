@@ -11,8 +11,8 @@ struct ROOMHeader {
     char header[4] = {'R', 'O', 'O', 'M'};
     u32 fileSize = 0;
 
-    u32 version = 10;
-    static constexpr u32 version_expected = 10;
+    u32 version = 11;
+    static constexpr u32 version_expected = 11;
 };
 
 struct ROOMExit {
@@ -78,6 +78,14 @@ struct ROOMPartCondition {
     u16 cmpValue = 0;
 };
 
+// Random encounters: a fight starts after walking for min + rand(range)
+// frames. The first one in each visit has its own values.
+struct ROOMEncounters {
+    u16 firstMin = 0, firstRange = 0;
+    u16 nextMin = 0, nextRange = 0;
+    std::vector<u16> cutsceneIds;  // in cutscenes/r2000
+};
+
 struct ROOMPart {
     u32 lengthBytes = 0;
     u8 conditionCount = 0;
@@ -90,6 +98,7 @@ struct ROOMPart {
     ROOMTextures roomTextures;
     ROOMSprites roomSprites;
     ROOMColliders roomColliders;
+    ROOMEncounters encounters;
 };
 
 struct ROOMFile {

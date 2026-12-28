@@ -641,6 +641,22 @@ bool Cutscene::runCommand(CutsceneLocation callingLocation) {
                                        callingLocation);
             break;
         }
+        case CMD_SET_ENEMY_SPARE: {
+            u8 enemyIdx, spareValue;
+            fread(&enemyIdx, 1, 1, _commandStream);
+            fread(&spareValue, 1, 1, _commandStream);
+            if (globalBattle != nullptr && enemyIdx < globalBattle->_enemies.size())
+                globalBattle->_enemies[enemyIdx]._spareValue = spareValue;
+            break;
+        }
+        case CMD_RANDOM_FLAG: {
+            u16 flagId, count;
+            fread(&flagId, 2, 1, _commandStream);
+            fread(&count, 2, 1, _commandStream);
+            if (count > 0)
+                globalSave.flags[flagId] = (rand() >> 8) % count;  // low bits can repeat
+            break;
+        }
         case CMD_SET_CELL:
 #ifdef DEBUG_CUTSCENES
             nocashMessage("CMD_SET_CELL");

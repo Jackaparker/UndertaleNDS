@@ -15,6 +15,9 @@
 #include "Room/InGameMenu.hpp"
 #include "Cutscene/Cutscene.hpp"
 #include "Save.hpp"
+#include "Battle/GameOver.hpp"
+#include <cstdlib>
+#include <ctime>
 
 int main() {
     /* Configure the VRAM and background control registers. */
@@ -22,6 +25,7 @@ int main() {
         return 0;
 
     globalSave.loadData();
+    srand(time(nullptr));
 
     runTitleScreen();
     if (!globalSave.saveExists) {
@@ -64,6 +68,10 @@ int main() {
                 globalPlayer->setPlayerControl(true);
                 globalCamera._manual = false;
             }
+        }
+        if (globalRespawnPending) {
+            globalCutscene = nullptr;
+            respawnFromSave();
         }
         globalCamera.updatePosition(false);
         globalInGameMenu.update();

@@ -5,15 +5,16 @@ data.win file and writes it into nitrofs/data/dialogue.
 The repository only stores which text keys each dialogue uses (see
 DIALOGUE_KEYS); the text itself always comes from your own copy of the game.
 
-Usage: python extractDialogue.py path/to/data.win
+Run extractAssets.py, which uses this module.
 """
 import os
 import re
 import struct
-import sys
 
 # (room, cutscene, dialogue id) -> text keys, in order
 DIALOGUE_KEYS = {
+    # Toriel, after killing the dummy (missing in the original release)
+    (5, 10, 25): ["SCR_TEXT_379", "SCR_TEXT_380"],
     # Room 13 (rock puzzle), talking rock
     (13, 1, 10): ["SCR_TEXT_1562", "SCR_TEXT_1563", "SCR_TEXT_1564"],
     (13, 1, 20): ["SCR_TEXT_1569", "SCR_TEXT_1570"],
@@ -129,11 +130,7 @@ def to_port_format(raw_lines):
     return "".join(page + "@p\n@c" for page in pages) + "\n"
 
 
-def main():
-    if len(sys.argv) != 2:
-        print(__doc__)
-        sys.exit(1)
-    text = DataWin(sys.argv[1]).english_text()
+def write_dialogue(text):
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "..", "nitrofs", "data", "dialogue")
     for (room, cutscene, dialogue), keys in DIALOGUE_KEYS.items():
@@ -150,7 +147,3 @@ def main():
                   encoding="utf-8") as f:
             f.write(text[key] + "\n")
         print(f"Wrote room_names/{room}.txt")
-
-
-if __name__ == "__main__":
-    main()

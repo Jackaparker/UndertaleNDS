@@ -1,0 +1,27 @@
+{
+  "size": [
+    40,
+    40
+  ],
+  "frameCount": 2,
+  "animations": [
+    {
+      "name": "gfx",
+      "frames": [
+        {
+          "frame": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "leap",
+      "frames": [
+        {
+          "frame": 1,
+          "duration": 0
+        }
+      ]
+    }
+  ]
+}

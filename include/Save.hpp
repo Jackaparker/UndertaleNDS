@@ -36,6 +36,7 @@ enum FlagIds {
     TORIEL_CALL_MOM = 5,
     ROOM11_SOLVED = 6,
     ROOM13_SOLVED = 7,
+    RUINS_KILLS = 8,
     ROOM_FLAGS = 210,
     BATTLE_FLAGS = 220,
     BATTLE_ACTION = 230,
@@ -51,6 +52,8 @@ public:
     void loadData();
     void saveData(u16 roomId);
     void writePermanentFlags();
+    // Adds EXP and returns true if it raised LV
+    bool addExp(u16 amount);
 
     bool saveExists = false;
     char name[MAX_NAME_LEN + 1] = {0};

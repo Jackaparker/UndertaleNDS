@@ -11,6 +11,7 @@
 #include "Formats/utils.hpp"
 #include "Room/Camera.hpp"
 #include "Room/InGameMenu.hpp"
+#include <cstdlib>
 
 Room::Room(int roomId) : _roomId(roomId) {
     _roomId = roomId;
@@ -237,6 +238,41 @@ void Room::loadRoom(FILE *f) {
             fread(&roomColliders[i].cutsceneId, 2, 1, f);
         }
     }
+
+    auto & encounters = _roomData.encounters;
+    u8 encounterCount;
+    fread(&encounterCount, 1, 1, f);
+    encounters.cutsceneIds.resize(encounterCount);
+    if (encounterCount > 0) {
+        fread(&encounters.firstMin, 2, 1, f);
+        fread(&encounters.firstRange, 2, 1, f);
+        fread(&encounters.nextMin, 2, 1, f);
+        fread(&encounters.nextRange, 2, 1, f);
+        fread(&encounters.cutsceneIds[0], 2, encounterCount, f);
+        resetEncounter(encounters.firstMin, encounters.firstRange);
+    }
+}
+
+void Room::resetEncounter(u16 min, u16 range) {
+    // Fights get rarer the more monsters are killed, and stop at 20
+    int kills = globalSave.flags[FlagIds::RUINS_KILLS];
+    int factor = 8;
+    if (kills < 20 && 20 / (20 - kills) < 8)
+        factor = 20 / (20 - kills);
+    _encounterSteps = (min + rand() % (range + 1)) * factor;
+}
+
+void Room::stepEncounter() {
+    auto const & encounters = _roomData.encounters;
+    if (encounters.cutsceneIds.empty() || globalCutscene != nullptr)
+        return;
+    if (globalSave.flags[FlagIds::RUINS_KILLS] >= 20)
+        return;
+    if (--_encounterSteps > 0)
+        return;
+    resetEncounter(encounters.nextMin, encounters.nextRange);
+    u16 id = encounters.cutsceneIds[rand() % encounters.cutsceneIds.size()];
+    globalCutscene = std::make_unique<Cutscene>(id, kEncounterRoomId);
 }
 
 void Room::free_() {

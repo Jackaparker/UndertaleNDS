@@ -14,7 +14,7 @@ class RoomHeader:
     def __init__(self):
         self.header = b"ROOM"
         self.file_size_pos = 0
-        self.version = 10
+        self.version = 11
 
     def write(self, wtr: binary.BinaryWriter):
         wtr.write(self.header)
@@ -308,6 +308,7 @@ class RoomPart:
         self.room_textures = RoomTextures()
         self.room_sprites = RoomSprites()
         self.room_colliders = RoomColliders()
+        self.encounters = {}
 
     def write(self, wtr: binary.BinaryWriter):
         start_pos = wtr.tell()
@@ -324,6 +325,14 @@ class RoomPart:
         self.room_textures.write(wtr)
         self.room_sprites.write(wtr)
         self.room_colliders.write(wtr)
+        cutscenes = self.encounters.get("cutscenes", [])
+        wtr.write_uint8(len(cutscenes))
+        if cutscenes:
+            # [min, range]: walking frames before a random encounter
+            for value in self.encounters["first"] + self.encounters["next"]:
+                wtr.write_uint16(value)
+            for cutscene_id in cutscenes:
+                wtr.write_uint16(cutscene_id)
         end_pos = wtr.tell()
         wtr.seek(start_pos)
         wtr.write_uint32(end_pos - start_pos - 4)
@@ -343,6 +352,7 @@ class RoomPart:
         res.room_textures = RoomTextures.from_list(dct["textures"])
         res.room_sprites = RoomSprites.from_list(dct["sprites"])
         res.room_colliders = RoomColliders.from_list(dct["colliders"])
+        res.encounters = dct.get("encounters", {})
         return res
 
 

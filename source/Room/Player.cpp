@@ -105,6 +105,9 @@ void Player::update() {
         }
     }
 
+    if (_playerSpr._wx != prevX || _playerSpr._wy != prevY)
+        globalRoom->stepEncounter();
+
     if (keysDown() & KEY_A) {
         check_interact();
     }

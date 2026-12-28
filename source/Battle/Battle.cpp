@@ -10,11 +10,15 @@
 #include "Room/Camera.hpp"
 #include "Room/InGameMenu.hpp"
 #include "Formats/utils.hpp"
+#include "Battle/GameOver.hpp"
+#include "Save.hpp"
 
 std::unique_ptr<Battle> globalBattle = nullptr;
 
 Battle::Battle() : _playerSpr(Engine::Allocated3D) {
     _playerTex.loadPath("spr_heartsmall");
+    _statsFnt.loadPath("fnt_maintext.font");
+    _hurtSnd.load("snd_hurt1.wav");
 
     _playerSpr.loadTexture(_playerTex);
     _playerSpr._wx = ((256 - 16) / 2) << 8;
@@ -47,13 +51,30 @@ void Battle::exit(bool won) {
                 earnedExp += _enemy._expOnKill;
             earnedGold += _enemy._goldOnWin;
         }
-        globalSave.exp += earnedExp;
+        bool lvUp = globalSave.addExp(earnedExp);
         globalSave.gold += earnedGold;
 
-        int size_s = std::snprintf(nullptr, 0, _winText.c_str());
+        int size_s = std::snprintf(nullptr, 0, _winText.c_str(), earnedExp, earnedGold);
         std::string buffer;
-        buffer.resize(size_s);
+        buffer.resize(size_s + 1);
         sprintf(&buffer[0], _winText.c_str(), earnedExp, earnedGold);
+        buffer.resize(size_s);
+        if (lvUp) {
+            FILE* f = fopen("nitro:/data/battle_love.txt", "rb");
+            if (f) {
+                std::string loveText;
+                loveText.resize(str_len_file(f, '\0'));
+                fread(&loveText[0], loveText.size(), 1, f);
+                fclose(f);
+                size_t endPos = buffer.find("@p");
+                if (endPos != std::string::npos)
+                    buffer.insert(endPos, "\n" + loveText);
+            }
+            auto lvSnd = std::make_shared<Audio2::WAV>();
+            lvSnd->freeOnStop(lvSnd);
+            lvSnd->load("snd_levelup.wav");
+            lvSnd->play();
+        }
         if (globalCutscene->_cDialogue == nullptr) {
             globalCutscene->_cDialogue = std::make_unique<DialogueCentered>(
                     buffer, "SND_TXT1.wav",
@@ -104,6 +125,52 @@ void Battle::show() {
     _bulletBoard.loadBgTextMain();
     _playerSpr.setShown(true);
     _shown = true;
+    drawStats(true);
+}
+
+void Battle::drawStats(bool onBoard) {
+    auto print = [this](const std::string& text, int x, int y) {
+        for (char c : text)
+            Engine::textMain.drawGlyph(_statsFnt, c, x, y);
+    };
+    std::string hp = std::to_string(globalSave.hp) + "/" + std::to_string(globalSave.maxHp);
+    std::string lv = "LV " + std::to_string(globalSave.lv);
+    Engine::textMain.setColor(15);
+    if (onBoard) {
+        print(lv, 62, kStatsY);
+        print(hp, kStatsHpX, kStatsY);
+    } else {
+        print(lv + "   HP " + hp, 88, 77);
+    }
+}
+
+void Battle::refreshBoardHp() {
+    Engine::textMain.clearRect(kStatsHpX, kStatsY - 4, 64, 24);
+    drawStats(true);
+}
+
+bool Battle::hurtPlayer(int monsterAtk) {
+    if (_invulnerable > 0 || _dead)
+        return false;
+    _hitFlag = true;
+    _invulnerable = kInvulnerableFrames;
+
+    // Enemies hit a bit harder the more HP the player has
+    int damage = monsterAtk;
+    if (globalSave.hp > 20)
+        damage += globalSave.hp / 10 - 1;
+    damage -= ((globalSave.lv - 1) / 4) / 5;  // DEF, none from armor yet
+    if (damage < 1)
+        damage = 1;
+    globalSave.hp = globalSave.hp > damage ? globalSave.hp - damage : 0;
+
+    _hurtSnd.play();
+    refreshBoardHp();
+    if (globalSave.hp == 0) {
+        _dead = true;
+        _running = false;
+    }
+    return true;
 }
 
 void Battle::hide() {
@@ -147,6 +214,10 @@ void Battle::update() {
     }
     if (!_shown)
         return;
+    if (_invulnerable > 0) {
+        _invulnerable--;
+        _playerSpr.setShown((_invulnerable / 5) % 2 == 0);
+    }
     if (keysHeld() & KEY_RIGHT) {
         _playerSpr._wx += _playerSpeed;
     }
@@ -228,6 +299,18 @@ void runBattle(FILE* stream) {
         globalBattle->update();
     }
 
+    bool dead = globalBattle->_dead;
+    if (dead) {
+        s32 heartX = globalBattle->_playerSpr._wx, heartY = globalBattle->_playerSpr._wy;
+        Audio2::stopBGMusic();
+        globalBattle = nullptr;
+        Engine::textMain.clear();
+        Engine::textSub.clear();
+        Engine::clearMain();
+        Engine::clearSub();
+        runGameOver(heartX, heartY);
+    }
+
     timer = kRoomChangeFadeFrames;
     while (timer >= 0) {
         Engine::tick();
@@ -244,6 +327,12 @@ void runBattle(FILE* stream) {
 
     globalRoom->pop();
     globalInGameMenu.load();
+
+    if (dead) {
+        // The main loop respawns the player, once this cutscene can be freed
+        globalRespawnPending = true;
+        return;
+    }
 
     if (globalCutscene != nullptr) {
         globalCutscene->runCommands(LOAD_ROOM);

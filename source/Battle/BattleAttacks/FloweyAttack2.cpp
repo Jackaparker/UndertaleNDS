@@ -55,6 +55,7 @@ namespace BtlAttacks {
                                    globalBattle->_playerSpr._wx + (9 << 8) / 2,
                                    globalBattle->_playerSpr._wy + (9 << 8) / 2) <= (kPelletRadius * kPelletRadius) << 8) {
                     globalSave.hp = 20;
+                    globalBattle->refreshBoardHp();
                     return true;
                 }
             }

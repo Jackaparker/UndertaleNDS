@@ -56,6 +56,8 @@ class CutsceneCommands(enum.IntEnum):
     LOAD_SPRITE_RELATIVE = 37  # Done
     SET_CELL = 38  # Done
     MOVE = 39
+    SET_ENEMY_SPARE = 40
+    RANDOM_FLAG = 41
     DEBUG = 0xff  # Done
 
 
@@ -79,6 +81,7 @@ class FlagOffsets(enum.IntEnum):
     TORIEL_CALL_MOM = 5
     ROOM11_SOLVED = 6
     ROOM13_SOLVED = 7
+    RUINS_KILLS = 8
     ROOM_FLAGS = 210
     BATTLE_FLAGS = 220
     BATTLE_ACTION = 230
@@ -93,6 +96,8 @@ class BattleAttackIds(enum.IntEnum):
     MOVEMENT_TUTORIAL = 1
     FLOWEY_ATTACK = 2
     FLOWEY_ATTACK2 = 3
+    FROGGIT_FLIES = 4
+    FROGGIT_LEAP = 5
 
 
 class Enemy:
@@ -409,7 +414,21 @@ class Cutscene:
         self.wtr.write_uint16(attack_id)
         return self.instructions_address[-1]
 
+    def set_enemy_spare(self, enemy_idx, spare_value):
+        """An enemy with 100 or more has a yellow name (can be spared)"""
+        self.write_header(CutsceneCommands.SET_ENEMY_SPARE)
+        self.wtr.write_uint8(enemy_idx)
+        self.wtr.write_uint8(spare_value)
+        return self.instructions_address[-1]
+
     # == SAVE ==
+    def random_flag(self, flag_id: int, count: int):
+        """Sets a flag to a random value from 0 to count - 1"""
+        self.write_header(CutsceneCommands.RANDOM_FLAG)
+        self.wtr.write_uint16(flag_id)
+        self.wtr.write_uint16(count)
+        return self.instructions_address[-1]
+
     def set_flag(self, flag_id: int, flag_value: int):
         self.write_header(CutsceneCommands.SET_FLAG)
         self.wtr.write_uint16(flag_id)

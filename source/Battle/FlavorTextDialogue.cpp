@@ -4,8 +4,8 @@
 #include "Battle/FlavorTextDialogue.hpp"
 
 FlavorTextDialogue::FlavorTextDialogue(u16 textId)
-    : DialogueLeftAligned(textId, 30 << 8, 25 << 8, nullptr, "", "",
-                          "SND_TXT2.WAV", "fnt_maintext.font", 2, Engine::textMain,
+    : DialogueLeftAligned(textId, 30 << 8, 21 << 8, nullptr, "", "",
+                          "SND_TXT2.wav", "fnt_maintext.font", 2, Engine::textMain,
                           Engine::Allocated3D),
       _flavorTextSpr(Engine::Allocated3D) {
 
@@ -16,7 +16,7 @@ FlavorTextDialogue::FlavorTextDialogue(u16 textId)
 }
 
 FlavorTextDialogue::FlavorTextDialogue(std::string text)
-    : DialogueLeftAligned(30 << 8, 25 << 8, text, "SND_TXT2.WAV",
+    : DialogueLeftAligned(30 << 8, 21 << 8, text, "SND_TXT2.wav",
                           "fnt_maintext.font", 2, Engine::textMain,
                           Engine::Allocated3D),
       _flavorTextSpr(Engine::Allocated3D) {

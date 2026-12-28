@@ -46,6 +46,8 @@ enum CutsceneCommands {
     CMD_LOAD_SPRITE_RELATIVE = 37,
     CMD_SET_CELL = 38,
     CMD_MOVE = 39,
+    CMD_SET_ENEMY_SPARE = 40,
+    CMD_RANDOM_FLAG = 41,
     CMD_DEBUG = 0xff
 };
 
