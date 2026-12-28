@@ -1,0 +1,558 @@
+{
+  "parts": [
+    {
+      "conditions": [
+        {
+          "flag_id": 9,
+          "op": "==",
+          "cmp_value": 1
+        }
+      ],
+      "room_bg": "rooms/room18",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 2,
+      "spawn_y": 76,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 17,
+          "spawn_x": 523,
+          "spawn_y": 127
+        },
+        {
+          "exit_type": "side",
+          "side": "right",
+          "room_id": 19,
+          "spawn_x": 2,
+          "spawn_y": 120
+        },
+        {
+          "exit_type": "rect",
+          "x": 184,
+          "y": 404,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 225,
+          "spawn_y": 75
+        },
+        {
+          "exit_type": "rect",
+          "x": 184,
+          "y": 524,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 225,
+          "spawn_y": 205
+        },
+        {
+          "exit_type": "rect",
+          "x": 424,
+          "y": 404,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 325,
+          "spawn_y": 75
+        },
+        {
+          "exit_type": "rect",
+          "x": 424,
+          "y": 524,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 325,
+          "spawn_y": 205
+        },
+        {
+          "exit_type": "rect",
+          "x": 564,
+          "y": 404,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 445,
+          "spawn_y": 75
+        },
+        {
+          "exit_type": "rect",
+          "x": 564,
+          "y": 524,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 445,
+          "spawn_y": 205
+        }
+      ],
+      "textures": [
+        "room_sprites/hole",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 1,
+          "x": 610,
+          "y": 142,
+          "animation": "down"
+        },
+        {
+          "texture_id": 1,
+          "x": 610,
+          "y": 162,
+          "animation": "down"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 609,
+          "y": 141,
+          "w": 20,
+          "h": 40,
+          "enabled": false,
+          "comment": "spikes"
+        },
+        {
+          "x": 261,
+          "y": 92,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 0,
+          "comment": "weak floor"
+        },
+        {
+          "x": 261,
+          "y": 212,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 0,
+          "comment": "weak floor"
+        },
+        {
+          "x": 381,
+          "y": 92,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 1,
+          "comment": "weak floor"
+        },
+        {
+          "x": 381,
+          "y": 212,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 1,
+          "comment": "weak floor"
+        },
+        {
+          "x": 501,
+          "y": 92,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 2,
+          "comment": "weak floor"
+        },
+        {
+          "x": 501,
+          "y": 212,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 2,
+          "comment": "weak floor"
+        },
+        {
+          "x": 384,
+          "y": 390,
+          "w": 14,
+          "h": 25,
+          "action": "interact",
+          "cutscene_id": 10,
+          "comment": "switch"
+        },
+        {
+          "x": 108,
+          "y": 45,
+          "w": 22,
+          "h": 30,
+          "action": "interact",
+          "cutscene_id": 20,
+          "comment": "sign"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 610,
+          "h": 80
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "w": 40,
+          "h": 140
+        },
+        {
+          "x": 0,
+          "y": 121,
+          "w": 41,
+          "h": 254
+        },
+        {
+          "x": 41,
+          "y": 142,
+          "w": 127,
+          "h": 233
+        },
+        {
+          "x": 609,
+          "y": 181,
+          "w": 41,
+          "h": 194
+        },
+        {
+          "x": 168,
+          "y": 262,
+          "w": 482,
+          "h": 112
+        },
+        {
+          "x": 0,
+          "y": 374,
+          "w": 650,
+          "h": 41
+        },
+        {
+          "x": 0,
+          "y": 415,
+          "w": 162,
+          "h": 191
+        },
+        {
+          "x": 302,
+          "y": 415,
+          "w": 40,
+          "h": 191
+        },
+        {
+          "x": 462,
+          "y": 415,
+          "w": 20,
+          "h": 191
+        },
+        {
+          "x": 602,
+          "y": 415,
+          "w": 48,
+          "h": 191
+        },
+        {
+          "x": 0,
+          "y": 475,
+          "w": 650,
+          "h": 60
+        },
+        {
+          "x": 0,
+          "y": 595,
+          "w": 650,
+          "h": 11
+        }
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          280,
+          240
+        ],
+        "next": [
+          400,
+          300
+        ]
+      }
+    },
+    {
+      "conditions": [],
+      "room_bg": "rooms/room18",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 2,
+      "spawn_y": 76,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 17,
+          "spawn_x": 523,
+          "spawn_y": 127
+        },
+        {
+          "exit_type": "side",
+          "side": "right",
+          "room_id": 19,
+          "spawn_x": 2,
+          "spawn_y": 120
+        },
+        {
+          "exit_type": "rect",
+          "x": 184,
+          "y": 404,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 225,
+          "spawn_y": 75
+        },
+        {
+          "exit_type": "rect",
+          "x": 184,
+          "y": 524,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 225,
+          "spawn_y": 205
+        },
+        {
+          "exit_type": "rect",
+          "x": 424,
+          "y": 404,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 325,
+          "spawn_y": 75
+        },
+        {
+          "exit_type": "rect",
+          "x": 424,
+          "y": 524,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 325,
+          "spawn_y": 205
+        },
+        {
+          "exit_type": "rect",
+          "x": 564,
+          "y": 404,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 445,
+          "spawn_y": 75
+        },
+        {
+          "exit_type": "rect",
+          "x": 564,
+          "y": 524,
+          "w": 17,
+          "h": 12,
+          "room_id": 18,
+          "spawn_x": 445,
+          "spawn_y": 205
+        }
+      ],
+      "textures": [
+        "room_sprites/hole",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 1,
+          "x": 610,
+          "y": 142,
+          "animation": "up"
+        },
+        {
+          "texture_id": 1,
+          "x": 610,
+          "y": 162,
+          "animation": "up"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 609,
+          "y": 141,
+          "w": 20,
+          "h": 40,
+          "enabled": true,
+          "comment": "spikes"
+        },
+        {
+          "x": 261,
+          "y": 92,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 0,
+          "comment": "weak floor"
+        },
+        {
+          "x": 261,
+          "y": 212,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 0,
+          "comment": "weak floor"
+        },
+        {
+          "x": 381,
+          "y": 92,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 1,
+          "comment": "weak floor"
+        },
+        {
+          "x": 381,
+          "y": 212,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 1,
+          "comment": "weak floor"
+        },
+        {
+          "x": 501,
+          "y": 92,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 2,
+          "comment": "weak floor"
+        },
+        {
+          "x": 501,
+          "y": 212,
+          "w": 36,
+          "h": 38,
+          "action": "cutscene",
+          "cutscene_id": 2,
+          "comment": "weak floor"
+        },
+        {
+          "x": 384,
+          "y": 390,
+          "w": 14,
+          "h": 25,
+          "action": "interact",
+          "cutscene_id": 10,
+          "comment": "switch"
+        },
+        {
+          "x": 108,
+          "y": 45,
+          "w": 22,
+          "h": 30,
+          "action": "interact",
+          "cutscene_id": 20,
+          "comment": "sign"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 610,
+          "h": 80
+        },
+        {
+          "x": 610,
+          "y": 0,
+          "w": 40,
+          "h": 140
+        },
+        {
+          "x": 0,
+          "y": 121,
+          "w": 41,
+          "h": 254
+        },
+        {
+          "x": 41,
+          "y": 142,
+          "w": 127,
+          "h": 233
+        },
+        {
+          "x": 609,
+          "y": 181,
+          "w": 41,
+          "h": 194
+        },
+        {
+          "x": 168,
+          "y": 262,
+          "w": 482,
+          "h": 112
+        },
+        {
+          "x": 0,
+          "y": 374,
+          "w": 650,
+          "h": 41
+        },
+        {
+          "x": 0,
+          "y": 415,
+          "w": 162,
+          "h": 191
+        },
+        {
+          "x": 302,
+          "y": 415,
+          "w": 40,
+          "h": 191
+        },
+        {
+          "x": 462,
+          "y": 415,
+          "w": 20,
+          "h": 191
+        },
+        {
+          "x": 602,
+          "y": 415,
+          "w": 48,
+          "h": 191
+        },
+        {
+          "x": 0,
+          "y": 475,
+          "w": 650,
+          "h": 60
+        },
+        {
+          "x": 0,
+          "y": 595,
+          "w": 650,
+          "h": 11
+        }
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          280,
+          240
+        ],
+        "next": [
+          400,
+          300
+        ]
+      }
+    }
+  ]
+}

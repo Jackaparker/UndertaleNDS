@@ -1,0 +1,95 @@
+{
+  "parts": [
+    {
+      "conditions": [],
+      "room_bg": "rooms/room23",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 2,
+      "spawn_y": 275,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 22,
+          "spawn_x": 312,
+          "spawn_y": 115
+        },
+        {
+          "exit_type": "side",
+          "side": "right",
+          "room_id": 24,
+          "spawn_x": 2,
+          "spawn_y": 105
+        },
+        {
+          "exit_type": "rect",
+          "x": 279,
+          "y": 60,
+          "w": 42,
+          "h": 14,
+          "room_id": 26,
+          "spawn_x": 139,
+          "spawn_y": 434
+        }
+      ],
+      "textures": [],
+      "sprites": [],
+      "colliders": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 240,
+          "h": 259
+        },
+        {
+          "x": 361,
+          "y": 0,
+          "w": 240,
+          "h": 259
+        },
+        {
+          "x": 0,
+          "y": 259,
+          "w": 39,
+          "h": 21
+        },
+        {
+          "x": 561,
+          "y": 259,
+          "w": 40,
+          "h": 21
+        },
+        {
+          "x": 0,
+          "y": 321,
+          "w": 39,
+          "h": 42
+        },
+        {
+          "x": 39,
+          "y": 341,
+          "w": 522,
+          "h": 22
+        },
+        {
+          "x": 561,
+          "y": 321,
+          "w": 40,
+          "h": 42
+        },
+        {
+          "x": 240,
+          "y": 0,
+          "w": 39,
+          "h": 80
+        },
+        {
+          "x": 321,
+          "y": 0,
+          "w": 40,
+          "h": 80
+        }
+      ]
+    }
+  ]
+}

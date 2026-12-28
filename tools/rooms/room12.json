@@ -135,6 +135,27 @@
           "action": "interact",
           "cutscene_id": 1,
           "comment": "sign"
+        },
+        {
+          "x": 540,
+          "y": 0,
+          "w": 38,
+          "h": 189,
+          "comment": "right edge"
+        },
+        {
+          "x": 540,
+          "y": 231,
+          "w": 38,
+          "h": 20,
+          "comment": "right edge"
+        },
+        {
+          "x": 0,
+          "y": 110,
+          "w": 238,
+          "h": 20,
+          "comment": "corridor bottom, closes gaps"
         }
       ],
       "encounters": {

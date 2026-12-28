@@ -13,6 +13,13 @@
           "room_id": 15,
           "spawn_x": 209,
           "spawn_y": 66
+        },
+        {
+          "exit_type": "side",
+          "side": "right",
+          "room_id": 18,
+          "spawn_x": 2,
+          "spawn_y": 76
         }
       ],
       "textures": [],
@@ -53,13 +60,6 @@
           "y": 173,
           "w": 29,
           "h": 40
-        },
-        {
-          "x": 526,
-          "y": 132,
-          "w": 19,
-          "h": 41,
-          "comment": "end of content, remove when room 18 exists"
         },
         {
           "x": 75,

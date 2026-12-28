@@ -40,11 +40,31 @@ DIALOGUE_KEYS = {
     (17, 4, 10): ["SCR_TEXT_4477", "SCR_TEXT_4478", "SCR_TEXT_4486",
                   "SCR_TEXT_4487"],
     (17, 5, 10): ["obj_readable_room1_69"],
+    # Rooms 18 to 22 (switch puzzles)
+    (18, 10, 10): ["SCR_TEXT_1806"],
+    (18, 20, 10): ["obj_readable_room1_70"],
+    (19, 1, 10): ["SCR_TEXT_492"],
+    (19, 20, 10): ["obj_readable_room1_71"],
+    (20, 1, 10): ["SCR_TEXT_1806"],
+    (20, 2, 10): ["SCR_TEXT_492"],
+    (20, 20, 10): ["obj_readable_room1_72"],
+    (21, 1, 10): ["SCR_TEXT_1806"],
+    (21, 2, 10): ["SCR_TEXT_492"],
+    (21, 20, 10): ["obj_readable_room1_73"],
+    (22, 1, 10): ["SCR_TEXT_1806"],
+    (22, 2, 10): ["SCR_TEXT_492"],
+    (22, 20, 10): ["obj_readable_room1_74"],
+    # Room 24 (frog) and 26 (Toriel's home)
+    (24, 1, 10): [
+        "obj_smallfrog_90", "obj_smallfrog_91", "obj_smallfrog_92",
+        "obj_smallfrog_93", "obj_smallfrog_94"],
+    (26, 100, 10): ["SCR_TEXT_133"],
 }
 
 # room -> text key of the name shown in the save menu
 ROOM_NAME_KEYS = {
     14: "roomname_ruins12A",
+    26: "roomname_ruins19",
 }
 
 

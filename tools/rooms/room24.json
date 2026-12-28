@@ -1,0 +1,73 @@
+{
+  "parts": [
+    {
+      "conditions": [],
+      "room_bg": "rooms/room24",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 2,
+      "spawn_y": 105,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 23,
+          "spawn_x": 576,
+          "spawn_y": 275
+        },
+        {
+          "exit_type": "rect",
+          "x": 142,
+          "y": 48,
+          "w": 30,
+          "h": 14,
+          "room_id": 25,
+          "spawn_x": 150,
+          "spawn_y": 182
+        }
+      ],
+      "textures": [],
+      "sprites": [],
+      "colliders": [
+        {
+          "x": 78,
+          "y": 72,
+          "w": 19,
+          "h": 16,
+          "action": "interact",
+          "cutscene_id": 1,
+          "comment": "frog"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 36,
+          "h": 108
+        },
+        {
+          "x": 36,
+          "y": 0,
+          "w": 102,
+          "h": 68
+        },
+        {
+          "x": 176,
+          "y": 0,
+          "w": 34,
+          "h": 68
+        },
+        {
+          "x": 198,
+          "y": 68,
+          "w": 12,
+          "h": 95
+        },
+        {
+          "x": 0,
+          "y": 150,
+          "w": 210,
+          "h": 13
+        }
+      ]
+    }
+  ]
+}

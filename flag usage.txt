@@ -36,6 +36,11 @@
 
 8 - monsters killed in the Ruins (encounters stop at 20)
 
+9 - room 18 switch puzzle solved
+10 - room 20 switch puzzle solved
+11 - room 21 switch puzzle solved
+12 - room 22 switch puzzle solved
+
 210-219 - specific room flags (cleared upon entering room)
 220-229 - specific battle flags (cleared upon entering battle)
 230 - battle action

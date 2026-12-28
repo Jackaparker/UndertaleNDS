@@ -1,0 +1,372 @@
+{
+  "parts": [
+    {
+      "conditions": [
+        {
+          "flag_id": 10,
+          "op": "==",
+          "cmp_value": 1
+        }
+      ],
+      "room_bg": "rooms/room20",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 232,
+      "spawn_y": 90,
+      "exits": [
+        {
+          "exit_type": "rect",
+          "x": 221,
+          "y": 86,
+          "w": 41,
+          "h": 14,
+          "room_id": 19,
+          "spawn_x": 239,
+          "spawn_y": 372
+        },
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 21,
+          "spawn_x": 303,
+          "spawn_y": 305
+        }
+      ],
+      "textures": [
+        "room_sprites/spr_pillar",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 185,
+          "y": 128
+        },
+        {
+          "texture_id": 0,
+          "x": 245,
+          "y": 228
+        },
+        {
+          "texture_id": 0,
+          "x": 85,
+          "y": 308
+        },
+        {
+          "texture_id": 1,
+          "x": 23,
+          "y": 309,
+          "animation": "down"
+        },
+        {
+          "texture_id": 1,
+          "x": 23,
+          "y": 329,
+          "animation": "down"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 22,
+          "y": 308,
+          "w": 20,
+          "h": 40,
+          "enabled": false,
+          "comment": "spikes"
+        },
+        {
+          "x": 196,
+          "y": 148,
+          "w": 14,
+          "h": 9,
+          "action": "interact",
+          "cutscene_id": 1,
+          "comment": "blue (hidden)"
+        },
+        {
+          "x": 256,
+          "y": 296,
+          "w": 14,
+          "h": 10,
+          "action": "interact",
+          "cutscene_id": 2,
+          "comment": "green"
+        },
+        {
+          "x": 96,
+          "y": 374,
+          "w": 14,
+          "h": 10,
+          "action": "interact",
+          "cutscene_id": 2,
+          "comment": "red"
+        },
+        {
+          "x": 64,
+          "y": 212,
+          "w": 39,
+          "h": 28,
+          "action": "interact",
+          "cutscene_id": 20,
+          "comment": "sign"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 221,
+          "h": 107
+        },
+        {
+          "x": 262,
+          "y": 0,
+          "w": 61,
+          "h": 107
+        },
+        {
+          "x": 0,
+          "y": 107,
+          "w": 162,
+          "h": 140
+        },
+        {
+          "x": 0,
+          "y": 247,
+          "w": 22,
+          "h": 61
+        },
+        {
+          "x": 0,
+          "y": 348,
+          "w": 22,
+          "h": 62
+        },
+        {
+          "x": 22,
+          "y": 388,
+          "w": 301,
+          "h": 22
+        },
+        {
+          "x": 303,
+          "y": 107,
+          "w": 20,
+          "h": 281
+        },
+        {
+          "x": 185,
+          "y": 174,
+          "w": 36,
+          "h": 12,
+          "comment": "pillar"
+        },
+        {
+          "x": 245,
+          "y": 274,
+          "w": 36,
+          "h": 12,
+          "comment": "pillar"
+        },
+        {
+          "x": 85,
+          "y": 354,
+          "w": 36,
+          "h": 12,
+          "comment": "pillar"
+        }
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          180,
+          200
+        ],
+        "next": [
+          240,
+          200
+        ]
+      }
+    },
+    {
+      "conditions": [],
+      "room_bg": "rooms/room20",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 232,
+      "spawn_y": 90,
+      "exits": [
+        {
+          "exit_type": "rect",
+          "x": 221,
+          "y": 86,
+          "w": 41,
+          "h": 14,
+          "room_id": 19,
+          "spawn_x": 239,
+          "spawn_y": 372
+        },
+        {
+          "exit_type": "side",
+          "side": "left",
+          "room_id": 21,
+          "spawn_x": 303,
+          "spawn_y": 305
+        }
+      ],
+      "textures": [
+        "room_sprites/spr_pillar",
+        "room_sprites/spike"
+      ],
+      "sprites": [
+        {
+          "texture_id": 0,
+          "x": 185,
+          "y": 128
+        },
+        {
+          "texture_id": 0,
+          "x": 245,
+          "y": 228
+        },
+        {
+          "texture_id": 0,
+          "x": 85,
+          "y": 308
+        },
+        {
+          "texture_id": 1,
+          "x": 23,
+          "y": 309,
+          "animation": "up"
+        },
+        {
+          "texture_id": 1,
+          "x": 23,
+          "y": 329,
+          "animation": "up"
+        }
+      ],
+      "colliders": [
+        {
+          "x": 22,
+          "y": 308,
+          "w": 20,
+          "h": 40,
+          "enabled": true,
+          "comment": "spikes"
+        },
+        {
+          "x": 196,
+          "y": 148,
+          "w": 14,
+          "h": 9,
+          "action": "interact",
+          "cutscene_id": 1,
+          "comment": "blue (hidden)"
+        },
+        {
+          "x": 256,
+          "y": 296,
+          "w": 14,
+          "h": 10,
+          "action": "interact",
+          "cutscene_id": 2,
+          "comment": "green"
+        },
+        {
+          "x": 96,
+          "y": 374,
+          "w": 14,
+          "h": 10,
+          "action": "interact",
+          "cutscene_id": 2,
+          "comment": "red"
+        },
+        {
+          "x": 64,
+          "y": 212,
+          "w": 39,
+          "h": 28,
+          "action": "interact",
+          "cutscene_id": 20,
+          "comment": "sign"
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "w": 221,
+          "h": 107
+        },
+        {
+          "x": 262,
+          "y": 0,
+          "w": 61,
+          "h": 107
+        },
+        {
+          "x": 0,
+          "y": 107,
+          "w": 162,
+          "h": 140
+        },
+        {
+          "x": 0,
+          "y": 247,
+          "w": 22,
+          "h": 61
+        },
+        {
+          "x": 0,
+          "y": 348,
+          "w": 22,
+          "h": 62
+        },
+        {
+          "x": 22,
+          "y": 388,
+          "w": 301,
+          "h": 22
+        },
+        {
+          "x": 303,
+          "y": 107,
+          "w": 20,
+          "h": 281
+        },
+        {
+          "x": 185,
+          "y": 174,
+          "w": 36,
+          "h": 12,
+          "comment": "pillar"
+        },
+        {
+          "x": 245,
+          "y": 274,
+          "w": 36,
+          "h": 12,
+          "comment": "pillar"
+        },
+        {
+          "x": 85,
+          "y": 354,
+          "w": 36,
+          "h": 12,
+          "comment": "pillar"
+        }
+      ],
+      "encounters": {
+        "cutscenes": [
+          1
+        ],
+        "first": [
+          180,
+          200
+        ],
+        "next": [
+          240,
+          200
+        ]
+      }
+    }
+  ]
+}

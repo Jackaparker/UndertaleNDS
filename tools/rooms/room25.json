@@ -1,0 +1,54 @@
+{
+  "parts": [
+    {
+      "conditions": [],
+      "room_bg": "rooms/room25",
+      "music_path": "mus_ruins.wav",
+      "spawn_x": 150,
+      "spawn_y": 182,
+      "exits": [
+        {
+          "exit_type": "side",
+          "side": "down",
+          "room_id": 24,
+          "spawn_x": 147,
+          "spawn_y": 52
+        }
+      ],
+      "textures": [],
+      "sprites": [],
+      "colliders": [
+        {
+          "x": 0,
+          "y": 0,
+          "w": 319,
+          "h": 152
+        },
+        {
+          "x": 0,
+          "y": 152,
+          "w": 22,
+          "h": 65
+        },
+        {
+          "x": 298,
+          "y": 152,
+          "w": 21,
+          "h": 65
+        },
+        {
+          "x": 0,
+          "y": 197,
+          "w": 140,
+          "h": 20
+        },
+        {
+          "x": 180,
+          "y": 197,
+          "w": 139,
+          "h": 20
+        }
+      ]
+    }
+  ]
+}

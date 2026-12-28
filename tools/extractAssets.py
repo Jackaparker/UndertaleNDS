@@ -30,7 +30,7 @@ SPRITES = {
 }
 
 SOUNDS = ["snd_hurt1", "snd_damage", "snd_break1", "snd_break2",
-          "snd_levelup", "snd_escaped", "snd_vaporized"]
+          "snd_levelup", "snd_noise", "snd_escaped", "snd_vaporized"]
 
 # Text printed over the battle menu
 FLAVOR_TEXTS = {
